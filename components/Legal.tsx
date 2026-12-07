@@ -7,7 +7,6 @@ export default function Legal({ title, intro, children }: { title: string; intro
       </section>
       <section className="section" style={{ paddingTop: 48 }}>
         <div className="prose">
-          <p className="notice">Draft for review. Have this page checked by your legal counsel before launch.</p>
           {children}
         </div>
       </section>

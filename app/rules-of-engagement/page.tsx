@@ -39,7 +39,7 @@ export default function RulesPage() {
             ))}
             <li className="card-ink stack">
               <h2 className="h3">8. Stop means stop</h2>
-              <p>Email or call your engineer and all testing halts within [X] minutes. No questions asked.</p>
+              <p>Tell your engineer, or email security@redzaap.com, and testing stops. No questions asked.</p>
             </li>
           </ol>
         </section>

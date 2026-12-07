@@ -49,8 +49,8 @@ export async function POST(req: Request) {
       await sendEmail({
         to: lead.email,
         subject: 'Your RedZaap sample report',
-        text: `Hi ${lead.name},\n\n${line}\n\nWhen you're ready, submit a target at ${site.url} and get your own attack surface report in ${site.eta.report}.`,
-        html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#161412"><p>Hi ${esc(lead.name)},</p><p>${url ? `Here&rsquo;s the <a href="${esc(url)}" style="color:#D62C1C">sample report</a>.` : esc(line)}</p><p>When you&rsquo;re ready, <a href="${site.url}/#start" style="color:#D62C1C">submit a target</a> and get your own attack surface report in ${esc(site.eta.report)}.</p></div>`,
+        text: `Hi ${lead.name},\n\n${line}\n\nWhen you're ready, submit a target at ${site.url} and get your own attack surface report in minutes.`,
+        html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#161412"><p>Hi ${esc(lead.name)},</p><p>${url ? `Here&rsquo;s the <a href="${esc(url)}" style="color:#D62C1C">sample report</a>.` : esc(line)}</p><p>When you&rsquo;re ready, <a href="${site.url}/#start" style="color:#D62C1C">submit a target</a> and get your own attack surface report in minutes.</p></div>`,
       });
     }
   });

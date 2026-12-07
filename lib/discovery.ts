@@ -92,7 +92,7 @@ export async function certificateTransparency(root: string): Promise<string[] | 
   try {
     const res = await withTimeout(
       fetch(`https://crt.sh/?q=${encodeURIComponent('%.' + root)}&output=json`, {
-        headers: { 'User-Agent': 'RedZaap-Discovery/1.0 (+https://redzaap.example)' },
+        headers: { 'User-Agent': 'RedZaap-Discovery/1.0 (+https://redzaap.com)' },
         cache: 'no-store',
       }),
       25_000,

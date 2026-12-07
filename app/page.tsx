@@ -2,10 +2,8 @@ import Link from 'next/link';
 import TargetWizard from '@/components/TargetWizard';
 import FindingTabs from '@/components/FindingTabs';
 import { Faq, Closing } from '@/components/Sections';
-import { site } from '@/lib/config';
 
 export default function HomePage() {
-  const { eta } = site;
   return (
     <>
       <div className="wrap">
@@ -20,19 +18,14 @@ export default function HomePage() {
               attack surface discovery. The reports come to your inbox.
             </p>
             <div className="chips">
-              <span className="chip">Discovery report in {eta.report}</span>
-              <span className="chip">Full report in {eta.pentest}</span>
+              <span className="chip">Discovery report in minutes</span>
+              <span className="chip">Engineer-verified findings</span>
               <span className="chip">Retest included</span>
             </div>
           </div>
           <div className="hero-side" id="start">
             <TargetWizard />
           </div>
-        </section>
-
-        <section className="logos" aria-label="Customers">
-          <strong>Tested for teams at</strong>
-          <span>[Logo]</span><span>[Logo]</span><span>[Logo]</span><span>[Logo]</span><span>[Logo]</span>
         </section>
 
         <section className="section" aria-labelledby="after-title">
@@ -44,25 +37,25 @@ export default function HomePage() {
           </div>
           <ol className="grid grid-5 plain-list">
             <li className="card step-card">
-              <span className="when when-red">T+0</span>
+              <span className="when when-red">Now</span>
               <h3>You submit a target</h3>
               <p>A URL, API or domain and where to send the report.</p>
               <span className="who">You, in a minute</span>
             </li>
             <li className="card step-card">
-              <span className="when">T+{eta.report}</span>
+              <span className="when">Minutes later</span>
               <h3>Attack surface report lands</h3>
               <p>Subdomains, live hosts and first weak spots, by email.</p>
               <span className="who">RedZaap agents</span>
             </li>
             <li className="card step-card">
-              <span className="when">T+{eta.scoping}</span>
+              <span className="when">When you’re ready</span>
               <h3>Verify and scope</h3>
               <p>Confirm ownership, scope and testing windows on a short call.</p>
               <span className="who">You and an engineer</span>
             </li>
             <li className="card step-card">
-              <span className="when">T+{eta.pentest}</span>
+              <span className="when">After scoping</span>
               <h3>Full pentest report</h3>
               <p>Agents attack end to end; engineers verify and test business logic.</p>
               <span className="who">Agents and engineers</span>
@@ -83,7 +76,7 @@ export default function HomePage() {
           <div className="grid grid-2">
             <article className="card report">
               <div className="report-head">
-                <span className="kicker">Free, in {eta.report}</span>
+                <span className="kicker">Free, in minutes</span>
                 <h3 className="h3">Attack surface report</h3>
                 <p className="muted">What an attacker sees from the outside: subdomains, live hosts and the first weak spots, found without touching your servers.</p>
               </div>
@@ -96,7 +89,7 @@ export default function HomePage() {
             </article>
             <article className="card-ink report">
               <div className="report-head">
-                <span className="kicker">Full engagement, in {eta.pentest}</span>
+                <span className="kicker">Full engagement</span>
                 <h3 className="h3">Penetration test report</h3>
                 <p>Proven findings with evidence and fixes, an executive summary, then retest results and an attestation letter.</p>
               </div>

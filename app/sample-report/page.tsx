@@ -42,7 +42,7 @@ export default function SampleReportPage() {
             <p className="lede">The first page answers the question leadership asks: how exposed are we, and what do we do first?</p>
           </div>
           <div className="card offset stack">
-            <span className="mono small muted">Example · app.example.com · [Month Year]</span>
+            <span className="mono small muted">Example · app.example.com</span>
             <h3 className="h3">Overall risk: High</h3>
             <table className="compare compact">
               <thead><tr><th scope="col">Severity</th><th scope="col">Found</th><th scope="col">Closed on retest</th></tr></thead>

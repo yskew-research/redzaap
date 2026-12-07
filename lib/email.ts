@@ -14,7 +14,7 @@ export type OutgoingEmail = {
  */
 export async function sendEmail(mail: OutgoingEmail): Promise<{ ok: boolean; id?: string; error?: string }> {
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM || 'RedZaap <reports@redzaap.example>';
+  const from = process.env.EMAIL_FROM || 'RedZaap <security@redzaap.com>';
 
   if (!key) {
     console.info(`[redzaap email] to=${String(mail.to)} subject="${mail.subject}"\n${mail.text}`);

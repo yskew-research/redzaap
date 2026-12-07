@@ -105,7 +105,7 @@ ${exposureRows}
 <tr><td style="padding:20px 28px 8px;">
 <div style="background:#161412;color:#F4F1EA;border-radius:18px;padding:26px;">
 <h2 style="margin:0 0 10px;font-size:24px;line-height:1.1;font-weight:800;">${highs ? 'These are exposures. A pentest proves which ones open a door.' : 'The outside view is only the start.'}</h2>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:#C9C3B8;">Verify that you own ${esc(root)} and book a 15-minute scoping call. Our agents and engineers then run the full test and send your report in ${esc(site.eta.pentest)}, retest included.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:#C9C3B8;">Verify that you own ${esc(root)} and book a 15-minute scoping call. Our agents and engineers then run the full test and send your report on the date agreed at scoping, retest included.</p>
 ${button(verifyUrl, 'Verify ownership and book scoping')}
 </div></td></tr>
 <tr><td style="padding:24px 28px 8px;">
@@ -161,7 +161,7 @@ export function verifiedEmail(opts: { ref: string; email: string; root: string; 
   const scheduling = site.schedulingUrl || opts.verifyUrl;
   const inner = `<tr><td style="padding:32px 28px;">
 <h1 style="margin:0 0 14px;font-size:32px;line-height:1.05;font-weight:800;">${esc(opts.root)} is verified.</h1>
-<p style="margin:0 0 18px;font-size:16px;line-height:1.55;color:#4A453D;">Next is a 15-minute scoping call to agree targets, exclusions, test accounts and testing windows. Testing starts right after, and your report arrives in ${esc(site.eta.pentest)}.</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.55;color:#4A453D;">Next is a 15-minute scoping call to agree targets, exclusions, test accounts and testing windows. Testing starts right after, and your report arrives on the date you agree with your engineer.</p>
 ${button(scheduling, 'Book the scoping call')}
 </td></tr>`;
   return {

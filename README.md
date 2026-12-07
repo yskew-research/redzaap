@@ -72,7 +72,6 @@ All settings are environment variables; see `.env.example`.
 | `ADMIN_PASSWORD` | optional | Enables `/admin` (user `admin`) |
 | `NEXT_PUBLIC_SCHEDULING_URL` | recommended | Cal.com or Calendly link for scoping calls |
 | `SAMPLE_REPORT_URL` | optional | Link emailed to sample-report requests |
-| `NEXT_PUBLIC_REPORT_ETA`, `NEXT_PUBLIC_SCOPING_ETA`, `NEXT_PUBLIC_PENTEST_ETA` | yes | Timings shown across the site (currently `[X]` placeholders) |
 
 ## Deploy (Vercel)
 
@@ -87,6 +86,6 @@ Any Node host works too: `npm run build && npm start`.
 
 ## Before launch
 
-- Replace the placeholders: `[X]` timings, `[Logo]`, `[Certifications]`, `[Engineer]` and `[Company legal name]`, plus the `redzaap.example` addresses in `lib/config.ts`.
+- Contact addresses live in `lib/config.ts` (currently `security@redzaap.com` for everything).
 - Have `/privacy` and `/responsible-disclosure` reviewed by counsel; they are marked as drafts.
 - Verify your sending domain in Resend so reports don't land in spam.

@@ -31,7 +31,7 @@ export default function Footer() {
             <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           </div>
         </div>
-        <p className="footer-legal">© {new Date().getFullYear()} RedZaap. [Certifications]</p>
+        <p className="footer-legal">© {new Date().getFullYear()} RedZaap</p>
       </div>
     </footer>
   );

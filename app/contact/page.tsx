@@ -19,10 +19,10 @@ export default function ContactPage() {
           </h1>
           <p className="lede">
             Testing several apps, a complex API or an unusual environment? Tell us about it and an engineer will reply
-            within {site.eta.scoping}.
+            by email. You can also write to <a className="red" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
           </p>
           <div className="stack">
-            <p><strong>Single target?</strong> You don’t need to talk to anyone. <Link className="red" href="/#start">Submit it here</Link> and get your attack surface report in {site.eta.report}.</p>
+            <p><strong>Single target?</strong> You don’t need to talk to anyone. <Link className="red" href="/#start">Submit it here</Link> and get your attack surface report in minutes.</p>
             <p><strong>Found a vulnerability in RedZaap?</strong> See our <Link className="red" href="/responsible-disclosure">responsible disclosure policy</Link>.</p>
           </div>
         </div>
@@ -31,7 +31,7 @@ export default function ContactPage() {
             kind="contact"
             submitLabel="Send message"
             successTitle="Message sent."
-            successBody={`An engineer will reply within ${site.eta.scoping}. Meanwhile, you can submit a single target and get your attack surface report right away.`}
+            successBody="An engineer will reply by email. Meanwhile, you can submit a single target and get your attack surface report right away."
           />
         </div>
       </section>

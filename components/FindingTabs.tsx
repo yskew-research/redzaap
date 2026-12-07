@@ -19,7 +19,7 @@ const TABS = [
     rows: [
       ['REQ', 'GET /v2/invoices/8812  Authorization: Bearer <tenant-B>'],
       ['RES', '200 OK {"tenant":"A","owner":"ops@…","reset":"…"}'],
-      ['RUN', 'Reproduced 3 of 3 attempts · signed off by [Engineer]'],
+      ['RUN', 'Reproduced 3 of 3 attempts · signed off by the engagement engineer'],
     ],
   },
   {

@@ -16,11 +16,11 @@ export default function PrivacyPage() {
       <h2>Why we collect it</h2>
       <p>To run the engagement you asked for, send you reports, prevent abuse of the service and contact you about scoping and retests. We don’t sell data or use it for advertising.</p>
       <h2>Retention</h2>
-      <p>Engagement evidence is kept for the period agreed during scoping, [X] days by default, then deleted. You can ask for earlier deletion at any time.</p>
+      <p>Engagement evidence is kept for the period agreed during scoping, then deleted. You can ask for earlier deletion at any time.</p>
       <h2>Your rights</h2>
       <p>You can ask to see, correct or delete your data by emailing <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>.</p>
       <h2>Contact</h2>
-      <p>[Company legal name], [address]. Questions: <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>.</p>
+      <p>Questions about your data: <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>.</p>
     </Legal>
   );
 }

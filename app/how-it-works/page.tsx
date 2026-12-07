@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Closing } from '@/components/Sections';
-import { site } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'How it works',
@@ -15,7 +14,7 @@ const PHASES: { title: string; points: string[] }[] = [
       'Subdomains from certificate transparency logs and public DNS',
       'Live hosts, exposed staging and admin interfaces, dangling records',
       'Email spoofing protection (SPF and DMARC)',
-      `Passive only, delivered to your inbox in ${site.eta.report}`,
+      'Passive only, delivered to your inbox in minutes',
     ],
   },
   {
@@ -24,7 +23,7 @@ const PHASES: { title: string; points: string[] }[] = [
       'Prove ownership with a DNS record, a file or an email approval',
       'Agree targets, exclusions and testing windows',
       'Hand over test accounts for authenticated testing',
-      `Scope confirmed within ${site.eta.scoping}`,
+      'A delivery date agreed with your engineer',
     ],
   },
   {
@@ -42,7 +41,7 @@ const PHASES: { title: string; points: string[] }[] = [
       'Every finding reproduced and signed off by an engineer',
       'Request, response, attack path and fix for each one',
       'Executive summary for leadership and auditors',
-      `Delivered in ${site.eta.pentest}`,
+      'Delivered on the agreed date',
     ],
   },
   {

@@ -8,7 +8,7 @@ export default function DisclosurePage() {
   return (
     <Legal title="Found a flaw in RedZaap?" intro="We test other people’s systems for a living, so we welcome reports about ours.">
       <h2>How to report</h2>
-      <p>Email <a href={`mailto:${site.securityEmail}`}>{site.securityEmail}</a> with a description, steps to reproduce and the impact you observed. We acknowledge reports within [X] business days.</p>
+      <p>Email <a href={`mailto:${site.securityEmail}`}>{site.securityEmail}</a> with a description, steps to reproduce and the impact you observed. We’ll confirm we’ve received it and keep you updated until it’s fixed.</p>
       <h2>In scope</h2>
       <ul>
         <li>This website and its APIs</li>

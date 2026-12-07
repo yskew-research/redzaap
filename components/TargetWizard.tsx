@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { site } from '@/lib/config';
 import { TARGET_EVENT } from '@/lib/events';
 
 type TargetType = 'web' | 'api' | 'surface' | 'cloud';
@@ -208,15 +207,15 @@ export default function TargetWizard() {
           <div className="next-list">
             <div>
               <span><strong>Attack surface report</strong> for {host}</span>
-              <span>{site.eta.report}</span>
+              <span>In minutes</span>
             </div>
             <div>
               <span><strong>Verify ownership</strong> with the link in that email</span>
-              <span>{site.eta.scoping}</span>
+              <span>When you’re ready</span>
             </div>
             <div>
               <span><strong>Full pentest report</strong></span>
-              <span>{site.eta.pentest}</span>
+              <span>Date agreed at scoping</span>
             </div>
           </div>
         </div>
