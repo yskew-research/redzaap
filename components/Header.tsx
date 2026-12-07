@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import BrandMark from './BrandMark';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { nav } from '@/lib/config';
@@ -25,7 +24,7 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap">
         <Link className="brand" href="/" aria-label="RedZaap home">
-          <BrandMark />
+          <span className="brand-mark" aria-hidden="true" />
           redzaap
         </Link>
         <nav id="site-nav" className={`nav${open ? ' is-open' : ''}`} aria-label="Main">
