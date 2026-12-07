@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { ArrowRight, Lock } from 'lucide-react';
 import QuickStart from './QuickStart';
 
 export const FAQ: [string, string][] = [
@@ -12,11 +14,14 @@ export const FAQ: [string, string][] = [
 
 export function Faq() {
   return (
-    <section id="faq" className="section faq" aria-labelledby="faq-title">
-      <h2 id="faq-title" className="h2">
-        Good <span className="red">questions.</span>
-      </h2>
-      <div className="faq-list">
+    <section id="faq" className="section" aria-labelledby="faq-title">
+      <div className="section-head row reveal">
+        <h2 id="faq-title" className="h2">
+          Good <span className="grad-red">questions.</span>
+        </h2>
+        <Link className="text-link" href="/contact">Ask an engineer <ArrowRight aria-hidden="true" /></Link>
+      </div>
+      <div className="faq-grid reveal">
         {FAQ.map(([q, a]) => (
           <details key={q}>
             <summary>{q}</summary>
@@ -28,18 +33,24 @@ export function Faq() {
   );
 }
 
-export function Closing({ children }: { children?: React.ReactNode }) {
+export function Closing({ children, text }: { children?: React.ReactNode; text?: string }) {
   return (
     <div className="wrap">
-      <section className="closing" aria-labelledby="closing-title">
-        <h2 id="closing-title" className="h2">
-          {children ?? (
-            <>
-              Three steps. <span className="red">Then we break in.</span>
-            </>
-          )}
-        </h2>
-        <QuickStart />
+      <section className="closing reveal" aria-labelledby="closing-title">
+        <div className="closing-copy">
+          <h2 id="closing-title" className="h2">
+            {children ?? (
+              <>
+                Three steps. <span className="grad-red">Then we break in.</span>
+              </>
+            )}
+          </h2>
+          <p>{text ?? 'Get a free, passive attack surface report in minutes. Nothing touches your servers.'}</p>
+        </div>
+        <div>
+          <QuickStart />
+          <p className="quick-hint"><Lock aria-hidden="true" /> Passive discovery only until you verify ownership.</p>
+        </div>
       </section>
     </div>
   );

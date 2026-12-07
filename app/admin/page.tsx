@@ -13,6 +13,7 @@ export default async function AdminPage() {
   return (
     <div className="wrap">
       <section className="page-hero">
+        <span className="eyebrow">Admin</span>
         <h1 className="h2">Engagements</h1>
         <p className="muted">Latest 100 submitted targets. Discovery results and verification status update automatically.</p>
       </section>

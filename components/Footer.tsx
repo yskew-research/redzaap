@@ -1,14 +1,15 @@
 import Link from 'next/link';
+import { ShieldCheck } from 'lucide-react';
+import Logo from './Logo';
 import { site } from '@/lib/config';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="wrap">
+      <div className="wrap footer-top">
         <div className="footer-brand">
-          <Link className="brand" href="/">
-            <span className="brand-mark" aria-hidden="true" />
-            redzaap
+          <Link className="brand" href="/" aria-label="RedZaap home">
+            <Logo id="ftr" />
           </Link>
           <p>AI-powered penetration testing and attack surface discovery, delivered as a service.</p>
         </div>
@@ -31,7 +32,10 @@ export default function Footer() {
             <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           </div>
         </div>
-        <p className="footer-legal">© {new Date().getFullYear()} RedZaap</p>
+      </div>
+      <div className="wrap footer-bottom">
+        <span>© {new Date().getFullYear()} RedZaap. All rights reserved.</span>
+        <span><ShieldCheck aria-hidden="true" /> Authorized targets only. Ownership verified before any active test.</span>
       </div>
     </footer>
   );

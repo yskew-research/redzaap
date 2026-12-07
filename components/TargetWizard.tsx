@@ -1,15 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { TARGET_EVENT } from '@/lib/events';
+import { AlertCircle, ArrowRight, Cloud, Code2, Globe, Lock, Network, Check } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { PREVIEW_EVENT, TARGET_EVENT } from '@/lib/events';
 
 type TargetType = 'web' | 'api' | 'surface' | 'cloud';
 
-const TYPES: { value: TargetType; label: string; hint: string; field: string; placeholder: string }[] = [
-  { value: 'web', label: 'Web app', hint: 'Login, flows, logic', field: 'Application URL', placeholder: 'https://app.yourcompany.com' },
-  { value: 'api', label: 'API', hint: 'REST or GraphQL', field: 'API base URL', placeholder: 'https://api.yourcompany.com' },
-  { value: 'surface', label: 'Attack surface', hint: 'Domain and subdomains', field: 'Root domain', placeholder: 'yourcompany.com' },
-  { value: 'cloud', label: 'Cloud', hint: 'External cloud exposure', field: 'Primary domain', placeholder: 'yourcompany.com' },
+const TYPES: { value: TargetType; label: string; hint: string; field: string; placeholder: string; icon: LucideIcon }[] = [
+  { value: 'web', icon: Globe, label: 'Web app', hint: 'Login, flows, logic', field: 'Application URL', placeholder: 'https://app.yourcompany.com' },
+  { value: 'api', icon: Code2, label: 'API', hint: 'REST or GraphQL', field: 'API base URL', placeholder: 'https://api.yourcompany.com' },
+  { value: 'surface', icon: Network, label: 'Attack surface', hint: 'Domain and subdomains', field: 'Root domain', placeholder: 'yourcompany.com' },
+  { value: 'cloud', icon: Cloud, label: 'Cloud', hint: 'External cloud exposure', field: 'Primary domain', placeholder: 'yourcompany.com' },
 ];
 
 function hostOf(value: string) {
@@ -54,6 +56,11 @@ export default function TargetWizard() {
     window.addEventListener(TARGET_EVENT, onTarget);
     return () => window.removeEventListener(TARGET_EVENT, onTarget);
   }, []);
+
+  // Let the swarm stage show the target as it's typed.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(PREVIEW_EVENT, { detail: hostOf(target) }));
+  }, [target]);
 
   useEffect(() => {
     if (!error?.field) return;
@@ -123,6 +130,10 @@ export default function TargetWizard() {
 
   return (
     <form className="wizard" onSubmit={onSubmit} noValidate aria-label="Submit a target">
+      <div className="wizard-top">
+        <span className="live">Free discovery report</span>
+        <span className="mono">Step {step} of 3</span>
+      </div>
       <ol className="progress" aria-label="Progress">
         {['Target', 'Report to', 'Done'].map((s, i) => (
           <li key={s} className={i < step ? 'is-done' : undefined} aria-current={i === step - 1 ? 'step' : undefined}>
@@ -140,6 +151,7 @@ export default function TargetWizard() {
               <label className="choice" key={t.value}>
                 <input type="radio" name="type" value={t.value} checked={type === t.value} onChange={() => setType(t.value)} />
                 <span>
+                  <t.icon aria-hidden="true" />
                   <strong>{t.label}</strong>
                   <small>{t.hint}</small>
                 </span>
@@ -200,7 +212,8 @@ export default function TargetWizard() {
 
       {step === 3 && (
         <div className="wizard-step is-entering" role="status">
-          <span className="sev sev-critical ref-pill">{ref} · open</span>
+          <div className="done-icon" aria-hidden="true"><Check /></div>
+          <span className="sev sev-ok ref-pill">{ref} · open</span>
           <h2 ref={doneHeading} tabIndex={-1}>
             You’re in. Check {email.trim()}.
           </h2>
@@ -222,18 +235,26 @@ export default function TargetWizard() {
       )}
 
       <p className="form-error" id="wizard-error" role="alert">
+        {error && <AlertCircle size={16} aria-hidden="true" />}
         {error?.message}
       </p>
       <div className="wizard-actions">
         {step === 2 && (
-          <button className="btn btn-outline" type="button" onClick={() => { setError(null); setStep(1); }}>
+          <button className="btn btn-outline btn-lg" type="button" onClick={() => { setError(null); setStep(1); }}>
             Back
           </button>
         )}
-        <button className="btn btn-primary" type="submit" disabled={busy}>
+        <button className="btn btn-primary btn-lg" type="submit" disabled={busy}>
           {label}
+          {step !== 3 && !busy && <ArrowRight className="arrow" aria-hidden="true" />}
         </button>
       </div>
+      {step !== 3 && (
+        <p className="wizard-foot">
+          <Lock aria-hidden="true" />
+          Passive only until you verify ownership. Nothing touches your servers.
+        </p>
+      )}
     </form>
   );
 }

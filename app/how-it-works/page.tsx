@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight, Bot, Check, FileSearch, FileText, KeyRound, Phone, Radar, RotateCcw, ShieldCheck, Swords, UserCheck, Users } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Closing } from '@/components/Sections';
 
 export const metadata: Metadata = {
@@ -7,9 +9,12 @@ export const metadata: Metadata = {
   description: 'How a RedZaap engagement runs: discovery, scoping, AI-driven exploitation, engineer verification, report, retest and attestation.',
 };
 
-const PHASES: { title: string; points: string[] }[] = [
+const PHASES: { title: string; sub: string; when: string; icon: LucideIcon; points: string[] }[] = [
   {
     title: 'Attack surface discovery',
+    sub: 'What an attacker sees from the outside, mapped before anyone touches your servers.',
+    when: 'Minutes',
+    icon: Radar,
     points: [
       'Subdomains from certificate transparency logs and public DNS',
       'Live hosts, exposed staging and admin interfaces, dangling records',
@@ -19,6 +24,9 @@ const PHASES: { title: string; points: string[] }[] = [
   },
   {
     title: 'Verify and scope',
+    sub: 'Prove you own the target, then agree exactly what gets tested and when.',
+    when: 'Day 1',
+    icon: KeyRound,
     points: [
       'Prove ownership with a DNS record, a file or an email approval',
       'Agree targets, exclusions and testing windows',
@@ -28,6 +36,9 @@ const PHASES: { title: string; points: string[] }[] = [
   },
   {
     title: 'Exploitation',
+    sub: 'The agent swarm attacks in parallel while engineers chase the business logic.',
+    when: 'Agreed window',
+    icon: Swords,
     points: [
       'A swarm of specialised agents works the asset in parallel',
       'Recon, exploit and chain agents probe authentication, access control, injection and logic',
@@ -38,6 +49,9 @@ const PHASES: { title: string; points: string[] }[] = [
   },
   {
     title: 'Verification and report',
+    sub: 'Only what is exploited, reproduced and signed off makes it into the report.',
+    when: 'Agreed date',
+    icon: FileSearch,
     points: [
       'Every finding comes with proof: the exact request, response and attack path',
       'A separate verifier agent reproduces it from scratch, then an engineer signs it off',
@@ -48,6 +62,9 @@ const PHASES: { title: string; points: string[] }[] = [
   },
   {
     title: 'Retest and attestation',
+    sub: 'Ship your fixes and we prove they work, then sign the letter.',
+    when: 'After fixes',
+    icon: RotateCcw,
     points: [
       'Tell us when fixes ship; we re-run every exploit',
       'Closed findings marked in an updated report',
@@ -57,69 +74,96 @@ const PHASES: { title: string; points: string[] }[] = [
   },
 ];
 
+const NEEDS: [LucideIcon, string, string][] = [
+  [FileText, 'A target', 'A web app URL, an API base URL or a root domain.'],
+  [ShieldCheck, 'Proof of ownership', 'A DNS TXT record, a file on the site or an email approval from the domain.'],
+  [Phone, 'A short call', 'Fifteen minutes to agree scope, exclusions and windows.'],
+  [Users, 'Test accounts', 'Optional, for testing what’s behind the login.'],
+];
+
 export default function HowItWorksPage() {
   return (
     <>
       <div className="wrap">
         <section className="page-hero" aria-labelledby="how-title">
-          <span className="tag">How it works</span>
+          <span className="eyebrow">How it works</span>
           <h1 id="how-title" className="display">
-            You send one target. <span className="red">We run the whole pentest.</span>
+            <span className="grad">You send one target.</span> <span className="grad-red">We run the whole pentest.</span>
           </h1>
           <p className="lede">
-            RedZaap is a service, not a tool to learn. A swarm of AI agents brings breadth and speed no human team can
-            match; our security engineers bring judgment, test business logic and sign off every finding.
+            A service, not a tool to learn. AI agents bring breadth and speed no human team can match; our engineers bring
+            judgment, test business logic and sign off every finding.
           </p>
-          <p><Link className="btn btn-primary" href="/#start">Submit a target</Link></p>
+          <div className="btn-row">
+            <Link className="btn btn-primary" href="/#start">Submit a target <ArrowRight className="arrow" aria-hidden="true" /></Link>
+            <Link className="btn btn-outline" href="/sample-report">See a sample report</Link>
+          </div>
         </section>
 
         <section className="section" aria-labelledby="phases-title">
-          <h2 id="phases-title" className="h2 mb-32">
-            Five phases, <span className="red">one engagement.</span>
-          </h2>
-          <ol className="phases plain-list">
+          <div className="section-head row reveal">
+            <h2 id="phases-title" className="h2">
+              Five phases, <span className="grad-red">one engagement.</span>
+            </h2>
+            <p className="muted">Each phase hands off to the next. You hear from us at every step.</p>
+          </div>
+          <ol className="phase-grid plain-list reveal">
             {PHASES.map((p, i) => (
-              <li className="phase" key={p.title}>
-                <span className="phase-num" aria-hidden="true">{i + 1}</span>
+              <li className={`phase-card ${i === 2 ? 'card-ink' : 'card'}`} key={p.title}>
+                <div className="phase-top">
+                  <span className={`icon-badge${i === 2 ? ' is-red' : ''}`}><p.icon aria-hidden="true" /></span>
+                  <span>0{i + 1} · {p.when}</span>
+                </div>
                 <h3>{p.title}</h3>
-                <ul>{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+                <p className="small muted">{p.sub}</p>
+                <ul>{p.points.slice(0, 3).map((pt) => <li key={pt}><Check aria-hidden="true" />{pt}</li>)}</ul>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="section" aria-labelledby="split-title">
-          <h2 id="split-title" className="h2 mb-32">
-            Who does <span className="red">what.</span>
-          </h2>
-          <div className="grid grid-2">
-            <div className="card stack">
-              <span className="kicker">The agent swarm</span>
-              <h3 className="h3">Scale no human team can match</h3>
-              <p className="muted">Many specialised agents work your asset at once: mapping it, probing every endpoint, chaining weaknesses and re-running exploits on demand. Verifier agents then try to reproduce each finding independently.</p>
-            </div>
-            <div className="card-ink stack">
-              <span className="kicker">Security engineers</span>
-              <h3 className="h3">Judgment and accountability</h3>
-              <p>Scope the engagement, chase business-logic flaws, remove anything that isn’t real and sign every finding before it reaches you.</p>
+        <section className="section split even top" aria-label="Roles and requirements">
+          <div className="stack-l reveal">
+            <h2 className="h2">
+              Who does <span className="grad-red">what.</span>
+            </h2>
+            <div className="mini-grid" style={{ gridTemplateColumns: '1fr' }}>
+              <div className="card mini">
+                <span className="icon-badge"><Bot aria-hidden="true" /></span>
+                <div>
+                  <h3>The agent swarm</h3>
+                  <p>Maps your asset, probes every endpoint, chains weaknesses and re-runs exploits on demand. Verifier agents reproduce each finding independently.</p>
+                </div>
+              </div>
+              <div className="card-ink mini">
+                <span className="icon-badge is-red"><UserCheck aria-hidden="true" /></span>
+                <div>
+                  <h3>Security engineers</h3>
+                  <p>Scope the engagement, chase business-logic flaws, remove anything that isn’t real and sign every finding.</p>
+                </div>
+              </div>
             </div>
           </div>
-        </section>
-
-        <section className="section" aria-labelledby="need-title">
-          <h2 id="need-title" className="h2 mb-32">
-            What we need <span className="red">from you.</span>
-          </h2>
-          <div className="grid grid-4">
-            <div className="card stack"><h3 className="h3">A target</h3><p className="muted">A web app URL, an API base URL or a root domain.</p></div>
-            <div className="card stack"><h3 className="h3">Proof of ownership</h3><p className="muted">A DNS TXT record, a file on the site or an email approval from the domain.</p></div>
-            <div className="card stack"><h3 className="h3">A short call</h3><p className="muted">Fifteen minutes to agree scope, exclusions and windows.</p></div>
-            <div className="card stack"><h3 className="h3">Test accounts</h3><p className="muted">Optional, for testing what’s behind the login.</p></div>
+          <div className="stack-l reveal">
+            <h2 className="h2">
+              What we need <span className="grad-red">from you.</span>
+            </h2>
+            <div className="mini-grid">
+              {NEEDS.map(([Icon, title, body]) => (
+                <div className="card mini" key={title}>
+                  <span className="icon-badge"><Icon aria-hidden="true" /></span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </div>
       <Closing>
-        Ready when <span className="red">you are.</span>
+        Ready when <span className="grad-red">you are.</span>
       </Closing>
     </>
   );

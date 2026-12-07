@@ -62,11 +62,12 @@ export default function FindingTabs() {
 
   return (
     <div className="card finding offset-red">
+      <div className="window-bar">
+        <div className="dots" aria-hidden="true"><i /><i /><i /></div>
+        <span className="mono">RZ-0142 · example finding</span>
+      </div>
       <div className="finding-head">
-        <div className="stack" style={{ gap: 4 }}>
-          <span className="mono small muted">RZ-0142 · example finding</span>
-          <h3>Cross-tenant invoice access leads to account takeover</h3>
-        </div>
+        <h3>Cross-tenant invoice access leads to account takeover</h3>
         <span className="sev sev-critical">Critical · proven</span>
       </div>
       <div className="tablist" role="tablist" aria-label="Finding detail">

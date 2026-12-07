@@ -2,12 +2,13 @@ export default function Legal({ title, intro, children }: { title: string; intro
   return (
     <div className="wrap">
       <section className="page-hero" aria-labelledby="l-title">
-        <h1 id="l-title" className="display">{title}</h1>
+        <span className="eyebrow">Policy</span>
+        <h1 id="l-title" className="display grad">{title}</h1>
         <p className="lede">{intro}</p>
       </section>
-      <section className="section" style={{ paddingTop: 48 }}>
-        <div className="prose">
-          {children}
+      <section className="section-sm">
+        <div className="card prose-card">
+          <div className="prose">{children}</div>
         </div>
       </section>
     </div>

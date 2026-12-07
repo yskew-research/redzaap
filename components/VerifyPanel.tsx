@@ -84,7 +84,7 @@ export default function VerifyPanel({ engagementRef, accessKey, rootDomain, reco
 
   return (
     <>
-      <section className="section split" style={{ alignItems: 'flex-start', paddingTop: 56 }} aria-labelledby={`${uid}-m`}>
+      <section className="section-sm split top" aria-labelledby={`${uid}-m`}>
         <div className="stack-l">
           <h2 id={`${uid}-m`} className="h3">Choose a method</h2>
           <div className="tablist" role="tablist" aria-label="Verification method" style={{ padding: 0 }}>
@@ -109,7 +109,7 @@ export default function VerifyPanel({ engagementRef, accessKey, rootDomain, reco
           <p className="muted">DNS is the most reliable and covers every subdomain. Use a file if you can’t change DNS quickly.</p>
         </div>
 
-        <div className="card offset">
+        <div className="card offset verify-panel">
           <div className="tabpanel" style={{ padding: 0, minHeight: 0 }} role="tabpanel" id={`${uid}-p-dns`} aria-labelledby={`${uid}-t-dns`} hidden={method !== 'dns'}>
             <p>Add this <strong>TXT record</strong> to <strong>{rootDomain}</strong>:</p>
             <div className="copy-row">
@@ -151,7 +151,7 @@ export default function VerifyPanel({ engagementRef, accessKey, rootDomain, reco
         </div>
       </section>
 
-      <section className="section">
+      <section className="section-sm">
         <div className="card-ink next-band">
           <div className="stack" style={{ maxWidth: 640 }}>
             <h2 className="h3">{isVerified ? 'Book your 15-minute scoping call' : 'Next: a 15-minute scoping call'}</h2>
@@ -160,7 +160,7 @@ export default function VerifyPanel({ engagementRef, accessKey, rootDomain, reco
           {isVerified ? (
             <a className="btn btn-light" href={schedulingUrl || '/contact'}>Book a scoping call</a>
           ) : (
-            <span className="small" style={{ color: '#C9C3B8' }}>Available once ownership is verified</span>
+            <span className="small faint">Available once ownership is verified</span>
           )}
         </div>
       </section>

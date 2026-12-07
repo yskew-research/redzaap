@@ -1,176 +1,215 @@
 import Link from 'next/link';
 import TargetWizard from '@/components/TargetWizard';
-import FindingTabs from '@/components/FindingTabs';
-import Swarm from '@/components/Swarm';
-import { Faq, Closing } from '@/components/Sections';
+import Story from '@/components/Story';
+import Evidence from '@/components/Evidence';
+import QuickStart from '@/components/QuickStart';
+import { FAQ } from '@/components/Sections';
+
+const COMPARE: [string, string, string, string][] = [
+  ['First result', 'Minutes', 'Weeks', 'Minutes'],
+  ['Access control & logic flaws', 'Rarely', 'Yes', 'Yes'],
+  ['Every finding exploited', 'No', 'Varies', 'Yes, with request and response'],
+  ['False positives', 'Many', 'Few', 'Discarded before you see them'],
+  ['Coverage', 'Broad, shallow', 'Deep, limited by hours', 'Broad and deep, in parallel'],
+  ['Human sign-off', 'No', 'Yes', 'Every finding'],
+  ['Retest', 'Re-scan', 'Often extra', 'Included, with attestation'],
+];
+
+const COVERAGE: [string, string, string][] = [
+  ['Web apps', 'Authentication, access control, IDOR, injection, sessions and business logic.', 'login · roles · flows'],
+  ['APIs', 'REST and GraphQL, tenant isolation, JWT and OAuth abuse, mass assignment.', 'rest · graphql · tokens'],
+  ['Attack surface', 'Subdomains, dangling records, exposed admin and staging, SPF and DMARC.', 'dns · ct logs · hosts'],
+  ['Cloud', 'Public storage, metadata and SSRF paths, IAM exposure from the internet inward.', 'storage · iam · ssrf'],
+];
+
+const RULES: [string, string][] = [
+  ['Authorized only', 'Ownership verified and scope signed before any active test.'],
+  ['Non-destructive', 'We stop at proof, rate-limited, inside your windows.'],
+  ['Humans accountable', 'A named engineer signs every finding.'],
+  ['Stop means stop', 'Say the word and testing halts. No questions.'],
+];
 
 export default function HomePage() {
   return (
     <>
-      <div className="wrap">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <span className="tag">AI-powered pentesting, delivered as a service</span>
-            <h1 id="hero-title" className="display">
-              A real pentest, <span className="red">without the six-week wait.</span>
-            </h1>
-            <p className="lede">
-              Three steps and you’re in. A swarm of AI agents tests your asset in parallel, our security engineers
-              verify every finding, and the reports come to your inbox.
-            </p>
-            <div className="chips">
-              <span className="chip">Agent swarm testing</span>
-              <span className="chip">Every finding proven</span>
-              <span className="chip">Discovery report in minutes</span>
-              <span className="chip">Retest included</span>
-            </div>
-          </div>
-          <div className="hero-side" id="start">
+      <Story>
+        <div className="chapter chapter-hero" data-mode="idle">
+          <p className="kicker-line"><span>AI penetration testing</span><span>Delivered as a service</span></p>
+          <h1 className="mega">
+            A real pentest. <em>Without the six&#8209;week wait.</em>
+          </h1>
+          <p className="lede">
+            A swarm of AI agents attacks your app, API or domain in parallel. Engineers verify every finding.
+            The reports land in your inbox, retest included.
+          </p>
+          <div id="start" className="start">
             <TargetWizard />
           </div>
-        </section>
+          <p className="scroll-cue" aria-hidden="true">Scroll to watch the swarm work ↓</p>
+        </div>
 
-        <section className="section" aria-labelledby="after-title">
-          <div className="section-head">
-            <h2 id="after-title" className="h2">
-              What happens after you hit <span className="red">submit.</span>
-            </h2>
-            <p>We run the whole engagement for you, and you hear from us at every step.</p>
-          </div>
-          <ol className="grid grid-5 plain-list">
-            <li className="card step-card">
-              <span className="when when-red">Now</span>
-              <h3>You submit a target</h3>
-              <p>A URL, API or domain and where to send the report.</p>
-              <span className="who">You, in a minute</span>
-            </li>
-            <li className="card step-card">
-              <span className="when">Minutes later</span>
-              <h3>Attack surface report lands</h3>
-              <p>Subdomains, live hosts and first weak spots, by email.</p>
-              <span className="who">RedZaap agents</span>
-            </li>
-            <li className="card step-card">
-              <span className="when">When you’re ready</span>
-              <h3>Verify and scope</h3>
-              <p>Confirm ownership, scope and testing windows on a short call.</p>
-              <span className="who">You and an engineer</span>
-            </li>
-            <li className="card step-card">
-              <span className="when">After scoping</span>
-              <h3>Full pentest report</h3>
-              <p>The agent swarm attacks end to end; every finding is proven and verified.</p>
-              <span className="who">Agents and engineers</span>
-            </li>
-            <li className="card-ink step-card">
-              <span className="when">After fixes</span>
-              <h3>Retest and attestation</h3>
-              <p>We re-run every exploit and sign the letter for your auditors.</p>
-              <span className="who">Included</span>
-            </li>
+        <article className="chapter" data-mode="recon">
+          <p className="ch-num"><b>01</b> / 05 — Map</p>
+          <h2 className="ch-title">First, we see what an attacker sees.</h2>
+          <p>
+            Recon agents map every subdomain, host and endpoint from certificate transparency logs and public DNS.
+            Passive only, nothing touches your servers, and the attack surface report is in your inbox within minutes.
+          </p>
+          <ul className="ch-facts">
+            <li><span>Time</span>Minutes</li>
+            <li><span>Cost</span>Free</li>
+            <li><span>Touches your servers</span>No</li>
+          </ul>
+        </article>
+
+        <article className="chapter" data-mode="exploit">
+          <p className="ch-num"><b>02</b> / 05 — Attack</p>
+          <h2 className="ch-title">Then a swarm attacks. All at once.</h2>
+          <p>
+            After you verify ownership and agree scope on a 15-minute call, exploit agents probe authentication,
+            access control, injection and logic across every endpoint in parallel. Not one tester with one checklist.
+          </p>
+          <ul className="ch-roles">
+            <li><i className="r0" /><b>Recon</b> keeps mapping hosts, endpoints and flows</li>
+            <li><i className="r1" /><b>Exploit</b> proves issues safely, capturing request and response</li>
+          </ul>
+        </article>
+
+        <article className="chapter" data-mode="chain">
+          <p className="ch-num"><b>03</b> / 05 — Chain</p>
+          <h2 className="ch-title">Small flaws become real attack paths.</h2>
+          <p>
+            Chain agents link weaknesses the way an adversary would: a cross-tenant read leaks a reset token, the token
+            becomes an admin session. You see the path, not a list of unrelated mediums.
+          </p>
+          <ul className="ch-roles">
+            <li><i className="r2" /><b>Chain</b> combines findings into end-to-end attack paths</li>
+          </ul>
+        </article>
+
+        <article className="chapter" data-mode="verify">
+          <p className="ch-num"><b>04</b> / 05 — Verify</p>
+          <h2 className="ch-title">If it can’t be reproduced, it doesn’t exist.</h2>
+          <p>
+            A separate verifier agent rebuilds every finding from a clean state, without the first agent’s notes.
+            Then a security engineer reviews the evidence and signs it. Everything else is thrown out.
+          </p>
+          <ol className="ch-checks">
+            <li><b>Exploited</b> by an agent</li>
+            <li><b>Reproduced</b> by a verifier</li>
+            <li><b>Signed off</b> by an engineer</li>
           </ol>
-        </section>
+        </article>
 
-        <Swarm />
+        <article className="chapter" data-mode="report">
+          <p className="ch-num"><b>05</b> / 05 — Deliver</p>
+          <h2 className="ch-title">Proof in your inbox. Then we retest.</h2>
+          <p>
+            An executive summary for leadership, attack paths and fix guidance for engineers. Ship your fixes and we
+            re-run every exploit, then sign the attestation letter for SOC 2, ISO 27001 or your customers.
+          </p>
+          <p className="ch-links">
+            <Link href="/sample-report">Read the sample report →</Link>
+            <Link href="/how-it-works">The full methodology →</Link>
+          </p>
+        </article>
+      </Story>
 
-        <section className="section" aria-labelledby="inbox-title">
-          <h2 id="inbox-title" className="h2 mb-32">
-            Two reports. <span className="red">Both in your inbox.</span>
-          </h2>
-          <div className="grid grid-2">
-            <article className="card report">
-              <div className="report-head">
-                <span className="kicker">Free, in minutes</span>
-                <h3 className="h3">Attack surface report</h3>
-                <p className="muted">What an attacker sees from the outside: subdomains, live hosts and the first weak spots, found without touching your servers.</p>
-              </div>
-              <div className="report-body">
-                <div className="row"><span>staging.example.com is publicly reachable</span><span className="sev sev-medium">Medium</span></div>
-                <div className="row"><span>old.example.com points at a deleted cloud resource</span><span className="sev sev-high">High</span></div>
-                <div className="row"><span>No DMARC policy on example.com</span><span className="sev sev-medium">Medium</span></div>
-                <span className="mono small muted">Example data</span>
-              </div>
-            </article>
-            <article className="card-ink report">
-              <div className="report-head">
-                <span className="kicker">Full engagement</span>
-                <h3 className="h3">Penetration test report</h3>
-                <p>Proven findings with evidence and fixes, an executive summary, then retest results and an attestation letter.</p>
-              </div>
-              <div className="report-body">
-                <span>Executive summary</span><span>Attack paths</span><span>Request and response proof</span>
-                <span>Fix guidance</span><span>Free retest</span><span>Attestation letter</span>
-              </div>
-            </article>
-          </div>
-          <p className="mt-20"><Link className="btn btn-outline" href="/sample-report">See a sample report</Link></p>
-        </section>
-
-        <section className="section split" aria-labelledby="proof-title">
-          <div className="stack-l">
-            <h2 id="proof-title" className="h2">
-              No maybes. <span className="red">Just proof.</span>
-            </h2>
-            <p className="lede">
-              Scanners hand you long lists of possible issues. Every RedZaap finding comes with proof and has been
-              verified before you ever see it. If it can’t be reproduced, it doesn’t reach your report.
+      <section className="block" aria-labelledby="ev-title">
+        <div className="wrap block-grid">
+          <header className="block-head">
+            <p className="label">Evidence</p>
+            <h2 id="ev-title" className="h-xl">No maybes.<br /><em>Just proof.</em></h2>
+            <p className="muted">
+              Scanners hand you possible issues. A RedZaap finding is something we broke, with the exact request and
+              response, the path it opened and the fix. Annotated by the engineer who signed it.
             </p>
-            <ol className="proof-steps plain-list" aria-label="How every finding is verified">
-              <li><span className="proof-num">1</span><div><strong>Exploited</strong><p>An agent proves the issue safely, capturing the exact request and response.</p></div></li>
-              <li><span className="proof-num">2</span><div><strong>Reproduced</strong><p>A separate verifier agent rebuilds it from scratch, without the first agent’s notes.</p></div></li>
-              <li><span className="proof-num">3</span><div><strong>Signed off</strong><p>A security engineer reviews the evidence and signs the finding.</p></div></li>
-            </ol>
-          </div>
-          <FindingTabs />
-        </section>
+          </header>
+          <Evidence />
+        </div>
+      </section>
 
-        <section className="section" aria-labelledby="compare-title">
-          <h2 id="compare-title" className="h2 mb-32">
-            Same rigor as a manual pentest. <span className="red">None of the waiting.</span>
-          </h2>
-          <div className="table-wrap">
-            <table className="compare">
-              <thead>
-                <tr>
-                  <th scope="col"><span className="visually-hidden">Aspect</span></th>
-                  <th scope="col">Traditional pentest</th>
-                  <th scope="col">RedZaap</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Getting started</th><td>Calls, NDAs and a booking weeks out</td><td>Submit a target today</td></tr>
-                <tr><th scope="row">First results</th><td>At the end of the engagement</td><td>Attack surface report in minutes</td></tr>
-                <tr><th scope="row">Scale</th><td>One or two testers, one path at a time</td><td>A swarm of agents testing in parallel</td></tr>
-                <tr><th scope="row">Coverage</th><td>Limited by the tester’s hours</td><td>Every host, endpoint and parameter in scope</td></tr>
-                <tr><th scope="row">Proof</th><td>Varies by tester</td><td>Every finding exploited, reproduced and signed off</td></tr>
-                <tr><th scope="row">Retest</th><td>Often a separate engagement</td><td>Included</td></tr>
-              </tbody>
-            </table>
+      <section className="block" aria-labelledby="cmp-title">
+        <div className="wrap">
+          <header className="block-head row">
+            <div>
+              <p className="label">Comparison</p>
+              <h2 id="cmp-title" className="h-xl">Pentest rigor. <em>Scanner speed.</em></h2>
+            </div>
+          </header>
+          <div className="spec" role="table" aria-label="Scanner, pentest firm and RedZaap compared">
+            <div className="spec-row spec-headrow" role="row">
+              <span role="columnheader"><span className="visually-hidden">Aspect</span></span>
+              <span role="columnheader">Scanner</span>
+              <span role="columnheader">Pentest firm</span>
+              <span role="columnheader" className="us">RedZaap</span>
+            </div>
+            {COMPARE.map(([k, a, b, c]) => (
+              <div className="spec-row" role="row" key={k}>
+                <span role="rowheader">{k}</span>
+                <span role="cell">{a}</span>
+                <span role="cell">{b}</span>
+                <span role="cell" className="us">{c}</span>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="section" aria-labelledby="coverage-title">
-          <h2 id="coverage-title" className="h2 mb-32">What we test.</h2>
-          <div className="grid grid-4">
-            <div className="card-ink cover"><h3>Web apps</h3><p>Authentication, access control, injection and business logic.</p></div>
-            <div className="card cover"><h3>APIs</h3><p className="muted">REST and GraphQL, tenant isolation and token abuse.</p></div>
-            <div className="card cover"><h3>Attack surface</h3><p className="muted">Domains, subdomains, exposed services and forgotten hosts.</p></div>
-            <div className="card-red cover"><h3>Cloud</h3><p>Misconfigurations and paths from the internet inward.</p></div>
+      <section className="block" aria-labelledby="cov-title">
+        <div className="wrap">
+          <header className="block-head row">
+            <div>
+              <p className="label">Coverage</p>
+              <h2 id="cov-title" className="h-xl">What we break into.</h2>
+            </div>
+            <Link className="btn btn-ghost" href="/rules-of-engagement">[ Rules of engagement ]</Link>
+          </header>
+          <ol className="index">
+            {COVERAGE.map(([name, text, tags], i) => (
+              <li key={name}>
+                <span className="index-n">0{i + 1}</span>
+                <h3>{name}</h3>
+                <p>{text}</p>
+                <span className="index-tags">{tags}</span>
+              </li>
+            ))}
+          </ol>
+          <ul className="terms">
+            {RULES.map(([t, d], i) => (
+              <li key={t}><span>R{i + 1}</span><b>{t}.</b> {d}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="block" id="faq" aria-labelledby="faq-title">
+        <div className="wrap block-grid">
+          <header className="block-head">
+            <p className="label">FAQ</p>
+            <h2 id="faq-title" className="h-xl">Good questions.</h2>
+            <p className="muted">Anything else? <Link className="u" href="/contact">Ask an engineer</Link>, not a sales rep.</p>
+          </header>
+          <div className="faq">
+            {FAQ.map(([q, a], i) => (
+              <details key={q}>
+                <summary><span>{String(i + 1).padStart(2, '0')}</span>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="section" aria-label="Rules of engagement">
-          <div className="rules">
-            <div><h3>Authorized targets only</h3><p>Ownership verified and scope signed before any active test.</p></div>
-            <div><h3>Non-destructive</h3><p>We stop at proof, inside testing windows you choose.</p></div>
-            <div><h3>Human sign-off</h3><p>Engineers review every finding before you see it.</p></div>
-            <div><h3>Your data stays yours</h3><p>Evidence encrypted and deleted on request. <Link className="red" href="/rules-of-engagement">Read the rules</Link></p></div>
+      <section className="cta" aria-labelledby="cta-title">
+        <div className="wrap cta-grid">
+          <h2 id="cta-title" className="cta-title">Send us<br />a target.</h2>
+          <div className="cta-side">
+            <p>Free, passive attack surface report in minutes. Nothing active runs until you verify ownership.</p>
+            <QuickStart />
           </div>
-        </section>
-
-        <Faq />
-      </div>
-      <Closing />
+        </div>
+      </section>
     </>
   );
 }

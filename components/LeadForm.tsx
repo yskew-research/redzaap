@@ -64,7 +64,8 @@ export default function LeadForm({ kind, submitLabel, successTitle, successBody 
   const invalid = (f: string) => (error?.field === f ? true : undefined);
 
   return (
-    <form ref={formRef} className="card offset stack-l" onSubmit={onSubmit} noValidate>
+    <form ref={formRef} className="card offset stack lead-form" onSubmit={onSubmit} noValidate>
+      <div className="field-row">
       <div className="field">
         <label htmlFor={`${kind}-name`}>Name</label>
         <input className="input" id={`${kind}-name`} name="name" autoComplete="name" value={values.name} onChange={set('name')} aria-invalid={invalid('name')} />
@@ -72,6 +73,7 @@ export default function LeadForm({ kind, submitLabel, successTitle, successBody 
       <div className="field">
         <label htmlFor={`${kind}-email`}>Work email</label>
         <input className="input" id={`${kind}-email`} name="email" type="email" autoComplete="email" value={values.email} onChange={set('email')} aria-invalid={invalid('email')} />
+      </div>
       </div>
       <div className="field">
         <label htmlFor={`${kind}-company`}>Company</label>
@@ -96,7 +98,7 @@ export default function LeadForm({ kind, submitLabel, successTitle, successBody 
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
       </label>
       <p className="form-error" role="alert">{error?.message}</p>
-      <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
+      <button className="btn btn-primary btn-block btn-lg" type="submit" disabled={busy}>
         {busy ? 'Sending…' : submitLabel}
       </button>
     </form>

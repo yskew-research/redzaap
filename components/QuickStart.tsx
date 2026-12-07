@@ -2,6 +2,7 @@
 
 import { useRouter, usePathname } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { TARGET_EVENT } from '@/lib/events';
 
 export default function QuickStart() {
@@ -31,7 +32,9 @@ export default function QuickStart() {
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
-      <button className="btn btn-primary" type="submit">Continue</button>
+      <button className="btn btn-primary btn-lg" type="submit">
+        Start discovery <ArrowRight className="arrow" aria-hidden="true" />
+      </button>
     </form>
   );
 }

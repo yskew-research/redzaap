@@ -17,9 +17,9 @@ export default async function ApprovePage({ params, searchParams }: Props) {
   return (
     <div className="wrap">
       <section className="page-hero" aria-labelledby="a-title">
-        <span className="tag">Engagement {e.ref}</span>
+        <span className="tag tag-plain">Engagement {e.ref}</span>
         <h1 id="a-title" className="display">
-          Approve security testing for <span className="red">{e.rootDomain}</span>?
+          Approve security testing for <span className="grad-red">{e.rootDomain}</span>?
         </h1>
         <p className="lede">
           {e.email} asked RedZaap to run a penetration test against {e.rootDomain}. Approve only if you recognise this

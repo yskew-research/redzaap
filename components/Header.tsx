@@ -3,13 +3,23 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import Logo from './Logo';
 import { nav } from '@/lib/config';
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -21,11 +31,10 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled || open ? ' is-scrolled' : ''}`}>
       <div className="wrap">
         <Link className="brand" href="/" aria-label="RedZaap home">
-          <span className="brand-mark" aria-hidden="true" />
-          redzaap
+          <Logo id="hdr" />
         </Link>
         <nav id="site-nav" className={`nav${open ? ' is-open' : ''}`} aria-label="Main">
           {nav.map((item) => (
@@ -38,25 +47,26 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Link className="btn btn-primary btn-sm" href="/#start" onClick={() => setOpen(false)}>
-            Submit a target
+          <Link className="btn btn-primary" href="/#start" onClick={() => setOpen(false)}>
+            Submit a target <ArrowRight className="arrow" aria-hidden="true" />
           </Link>
         </nav>
-        <Link className="btn btn-dark btn-sm header-cta" href="/#start">
-          Submit a target
-        </Link>
-        <button
-          className="nav-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+        <div className="header-actions">
+          <Link className="btn btn-ghost btn-sm" href="/contact">Talk to an engineer</Link>
+          <Link className="btn btn-dark btn-sm header-cta" href="/#start">
+            Submit a target <ArrowRight className="arrow" aria-hidden="true" />
+          </Link>
+          <button
+            className="nav-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
     </header>
   );

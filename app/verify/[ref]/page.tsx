@@ -20,10 +20,10 @@ export default async function VerifyPage({ params, searchParams }: Props) {
   return (
     <div className="wrap">
       <section className="page-hero" aria-labelledby="v-title">
-        <span className="tag">Engagement {e.ref}</span>
+        <span className="tag tag-plain">Engagement {e.ref}</span>
         <h1 id="v-title" className="display">
           {verified ? 'Verified: ' : 'Verify that you own '}
-          <span className="red">{e.rootDomain}</span>
+          <span className="grad-red">{e.rootDomain}</span>
         </h1>
         <p className="lede">
           {verified

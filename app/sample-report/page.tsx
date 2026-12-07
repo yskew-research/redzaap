@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { BadgeCheck, FileSearch, FileText, Radar } from 'lucide-react';
 import FindingTabs from '@/components/FindingTabs';
 import LeadForm from '@/components/LeadForm';
-import { Closing } from '@/components/Sections';
+import { LogoMark } from '@/components/Logo';
 
 export const metadata: Metadata = {
   title: 'Sample report',
@@ -14,79 +15,105 @@ const SUMMARY: [string, string, number, number][] = [
   ['medium', 'Medium', 5, 4],
   ['low', 'Low', 4, 2],
 ];
+const MAX = 5;
+const COLORS: Record<string, string> = { critical: '#FF3B2F', high: '#FF7043', medium: '#F5A524', low: '#5B9DFF' };
+
+const SECTIONS = [
+  { icon: FileText, title: 'Executive summary', text: 'Overall risk in plain language and what to fix first.' },
+  { icon: Radar, title: 'Attack surface', text: 'Every host, service and entry point, including the forgotten ones.' },
+  { icon: FileSearch, title: 'Proven findings', text: 'Attack path, request and response, impact and fix for each.' },
+  { icon: BadgeCheck, title: 'Retest and attestation', text: 'What closed on retest, plus a signed letter for auditors.' },
+];
+
+function ReportCover({ className, title }: { className: string; title: string }) {
+  return (
+    <div className={`doc ${className}`} aria-hidden="true">
+      <div className="doc-brand"><LogoMark id={`doc-${className}`} className="" /> RedZaap</div>
+      <span className="doc-kicker">Penetration test report</span>
+      <h4>{title}</h4>
+      <div className="doc-meta">
+        <span>Target</span><b>app.example.com</b>
+        <span>Type</span><b>Web app · authenticated</b>
+        <span>Overall risk</span><b style={{ color: '#E2261A' }}>High</b>
+        <span>Findings</span><b>13 proven · 10 closed</b>
+        <span>Status</span><b>Retested · attested</b>
+      </div>
+    </div>
+  );
+}
 
 export default function SampleReportPage() {
   return (
-    <>
-      <div className="wrap">
-        <section className="page-hero" aria-labelledby="sr-title">
-          <span className="tag">Sample report</span>
+    <div className="wrap">
+      <section className="hero align-start" aria-labelledby="sr-title">
+        <div className="hero-copy">
+          <span className="eyebrow">Sample report</span>
           <h1 id="sr-title" className="display">
-            The deliverable, <span className="red">page by page.</span>
+            <span className="grad">The deliverable,</span> <span className="grad-red">page by page.</span>
           </h1>
-          <p className="lede">Here’s what lands in your inbox at the end of an engagement. All data on this page is an example.</p>
-        </section>
+          <p className="lede">What lands in your inbox at the end of an engagement. All data on this page is an example.</p>
+          <div className="mini-grid">
+            {SECTIONS.map((s, i) => (
+              <div className={i === 2 ? 'card-ink mini' : 'card mini'} key={s.title}>
+                <span className={`icon-badge${i === 2 ? ' is-red' : ''}`}><s.icon aria-hidden="true" /></span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="doc-stack">
+          <ReportCover className="back" title="Retest & attestation" />
+          <ReportCover className="front" title="Example Corp. Q3 penetration test" />
+        </div>
+      </section>
 
-        <section className="section" aria-label="Report sections">
-          <div className="grid grid-4">
-            <article className="card stack"><span className="mono small muted">Section 1</span><h3 className="h3">Executive summary</h3><p className="muted">Overall risk in plain language, what was tested and what to fix first. Written for leadership and auditors.</p></article>
-            <article className="card stack"><span className="mono small muted">Section 2</span><h3 className="h3">Attack surface</h3><p className="muted">Every host, service and entry point we found, including the ones nobody remembered.</p></article>
-            <article className="card-ink stack"><span className="mono small on-ink">Section 3</span><h3 className="h3">Proven findings</h3><p>Attack path, request and response, reproduction steps, impact and fix for each finding.</p></article>
-            <article className="card stack"><span className="mono small muted">Section 4</span><h3 className="h3">Retest and attestation</h3><p className="muted">What closed on retest, plus a signed letter you can share with customers and auditors.</p></article>
+      <section className="section split even" aria-labelledby="sum-title">
+        <div className="card stack-l reveal">
+          <div className="stack-s">
+            <span className="mono xsmall faint">Page 1 · app.example.com</span>
+            <h2 id="sum-title" className="h3">At a glance: overall risk High</h2>
+            <p className="muted small">The first page answers what leadership asks: how exposed are we, and what do we fix first?</p>
           </div>
-        </section>
+          <div className="sev-bars" role="table" aria-label="Findings by severity">
+            {SUMMARY.map(([cls, label, found, closed]) => (
+              <div className="sev-bar" role="row" key={cls}>
+                <span role="rowheader"><span className={`sev sev-${cls}`}>{label}</span></span>
+                <div className="track" role="cell" aria-label={`${found} found, ${closed} closed on retest`}>
+                  <i className="found" style={{ width: `${(found / MAX) * 100}%` }} />
+                  <i style={{ width: `${(closed / MAX) * 100}%`, background: COLORS[cls] }} />
+                </div>
+                <span className="nums" role="cell">{closed}/{found} closed</span>
+              </div>
+            ))}
+          </div>
+          <div className="legend">
+            <span><i style={{ background: 'rgba(255,255,255,0.16)' }} /> Found</span>
+            <span><i style={{ background: '#FF3B2F' }} /> Closed on retest</span>
+          </div>
+        </div>
+        <div className="reveal"><FindingTabs /></div>
+      </section>
 
-        <section className="section split" aria-labelledby="sum-title">
-          <div className="stack-l">
-            <h2 id="sum-title" className="h2">At a glance.</h2>
-            <p className="lede">The first page answers the question leadership asks: how exposed are we, and what do we do first?</p>
-          </div>
-          <div className="card offset stack">
-            <span className="mono small muted">Example · app.example.com</span>
-            <h3 className="h3">Overall risk: High</h3>
-            <table className="compare compact">
-              <thead><tr><th scope="col">Severity</th><th scope="col">Found</th><th scope="col">Closed on retest</th></tr></thead>
-              <tbody>
-                {SUMMARY.map(([cls, label, found, closed]) => (
-                  <tr key={cls}>
-                    <th scope="row"><span className={`sev sev-${cls}`}>{label}</span></th>
-                    <td>{found}</td>
-                    <td>{closed}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="section split" aria-labelledby="finding-title">
-          <div className="stack-l">
-            <h2 id="finding-title" className="h2">
-              One finding, <span className="red">in full.</span>
-            </h2>
-            <p className="lede">Each finding is something we actually exploited, not something that might be a problem. Switch tabs to see the evidence, the fix and the retest.</p>
-          </div>
-          <FindingTabs />
-        </section>
-
-        <section className="section" aria-labelledby="req-title">
-          <div className="grid grid-2 align-start">
-            <div className="stack-l">
-              <h2 id="req-title" className="h2">
-                Get the full <span className="red">sample PDF.</span>
-              </h2>
-              <p className="lede">A complete, redacted report from an example engagement, sent to your inbox.</p>
-            </div>
-            <LeadForm
-              kind="sample-report"
-              submitLabel="Email me the sample report"
-              successTitle="On its way."
-              successBody="The sample report is heading to your inbox. When you’re ready, submit a target and get your own."
-            />
-          </div>
-        </section>
-      </div>
-      <Closing />
-    </>
+      <section className="section split even align-start" aria-labelledby="req-title">
+        <div className="stack-l reveal">
+          <span className="eyebrow">Full sample</span>
+          <h2 id="req-title" className="h2">
+            Get the complete <span className="grad-red">sample PDF.</span>
+          </h2>
+          <p className="lede">A complete, redacted report from an example engagement, sent to your inbox. Executive summary, every finding, retest results and the attestation letter.</p>
+        </div>
+        <div className="reveal">
+          <LeadForm
+            kind="sample-report"
+            submitLabel="Email me the sample report"
+            successTitle="On its way."
+            successBody="The sample report is heading to your inbox. When you’re ready, submit a target and get your own."
+          />
+        </div>
+      </section>
+    </div>
   );
 }
