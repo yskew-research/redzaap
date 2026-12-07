@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import { nav } from '@/lib/config';
 
@@ -37,24 +37,24 @@ export default function Header() {
           <Logo id="hdr" />
         </Link>
         <nav id="site-nav" className={`nav${open ? ' is-open' : ''}`} aria-label="Main">
-          {nav.map((item) => (
+          {nav.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? 'page' : undefined}
               onClick={() => setOpen(false)}
             >
+              <span className="nav-n" aria-hidden="true">0{i + 1}</span>
               {item.label}
             </Link>
           ))}
           <Link className="btn btn-primary" href="/#start" onClick={() => setOpen(false)}>
-            Submit a target <ArrowRight className="arrow" aria-hidden="true" />
+            Submit a target
           </Link>
         </nav>
         <div className="header-actions">
-          <Link className="btn btn-ghost btn-sm" href="/contact">Talk to an engineer</Link>
-          <Link className="btn btn-dark btn-sm header-cta" href="/#start">
-            Submit a target <ArrowRight className="arrow" aria-hidden="true" />
+          <Link className="btn btn-primary btn-sm header-cta" href="/#start">
+            Submit a target
           </Link>
           <button
             className="nav-toggle"

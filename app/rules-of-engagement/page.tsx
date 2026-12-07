@@ -69,7 +69,7 @@ export default function RulesPage() {
         </section>
       </div>
       <Closing text="Talk to an engineer about targets, exclusions and testing windows, or start with a free discovery report.">
-        Clear scope. <span className="grad-red">Then we start.</span>
+        Clear scope.<br />Then we start.
       </Closing>
     </>
   );

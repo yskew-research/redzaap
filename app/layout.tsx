@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Big_Shoulders, Geist, JetBrains_Mono } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Reveal from '@/components/Reveal';
@@ -12,10 +12,16 @@ const geist = Geist({
   display: 'swap',
 });
 
-const geistMono = Geist_Mono({
+const mono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-geist-mono',
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+const display = Big_Shoulders({
+  subsets: ['latin'],
+  axes: ['opsz'],
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -36,7 +42,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-export const viewport: Viewport = { themeColor: '#07080B', colorScheme: 'dark' };
+export const viewport: Viewport = { themeColor: '#0B0B0A', colorScheme: 'dark' };
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -50,7 +56,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${mono.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables scroll-reveal styles only when JS runs, so content never hides without it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -58,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
-        <div className="backdrop" aria-hidden="true" />
+        <div className="guides" aria-hidden="true" />
         <Header />
         <main id="main">{children}</main>
         <Footer />

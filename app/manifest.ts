@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'AI-powered penetration testing and attack surface discovery, delivered as a service.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#07080B',
-    theme_color: '#07080B',
+    background_color: '#0B0B0A',
+    theme_color: '#0B0B0A',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
       { src: '/apple-icon', sizes: '180x180', type: 'image/png' },

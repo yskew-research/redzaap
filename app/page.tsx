@@ -2,8 +2,7 @@ import Link from 'next/link';
 import TargetWizard from '@/components/TargetWizard';
 import Story from '@/components/Story';
 import Evidence from '@/components/Evidence';
-import QuickStart from '@/components/QuickStart';
-import { FAQ } from '@/components/Sections';
+import { FAQ, Closing } from '@/components/Sections';
 
 const COMPARE: [string, string, string, string][] = [
   ['First result', 'Minutes', 'Weeks', 'Minutes'],
@@ -201,15 +200,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="cta" aria-labelledby="cta-title">
-        <div className="wrap cta-grid">
-          <h2 id="cta-title" className="cta-title">Send us<br />a target.</h2>
-          <div className="cta-side">
-            <p>Free, passive attack surface report in minutes. Nothing active runs until you verify ownership.</p>
-            <QuickStart />
-          </div>
-        </div>
-      </section>
+      <Closing />
     </>
   );
 }

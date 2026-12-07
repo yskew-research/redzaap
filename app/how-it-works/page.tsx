@@ -163,7 +163,7 @@ export default function HowItWorksPage() {
         </section>
       </div>
       <Closing>
-        Ready when <span className="grad-red">you are.</span>
+        Ready when<br />you are.
       </Closing>
     </>
   );

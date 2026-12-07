@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ShieldCheck } from 'lucide-react';
 import Logo from './Logo';
 import { site } from '@/lib/config';
 
@@ -9,11 +8,11 @@ export default function Footer() {
       <div className="wrap footer-top">
         <div className="footer-brand">
           <Link className="brand" href="/" aria-label="RedZaap home">
-            <Logo id="ftr" />
+            <Logo />
           </Link>
-          <p>AI-powered penetration testing and attack surface discovery, delivered as a service.</p>
+          <p>AI-powered penetration testing and attack surface discovery, delivered as a service. Proven findings, human sign-off, retest included.</p>
         </div>
-        <div className="footer-cols">
+        <nav className="footer-cols" aria-label="Footer">
           <div>
             <strong>Service</strong>
             <Link href="/how-it-works">How it works</Link>
@@ -27,15 +26,15 @@ export default function Footer() {
             <Link href="/privacy">Privacy</Link>
           </div>
           <div>
-            <strong>Company</strong>
-            <Link href="/contact">Contact</Link>
+            <strong>Contact</strong>
+            <Link href="/contact">Talk to an engineer</Link>
             <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           </div>
-        </div>
+        </nav>
       </div>
       <div className="wrap footer-bottom">
-        <span>© {new Date().getFullYear()} RedZaap. All rights reserved.</span>
-        <span><ShieldCheck aria-hidden="true" /> Authorized targets only. Ownership verified before any active test.</span>
+        <span>© {new Date().getFullYear()} RedZaap</span>
+        <span>Authorized targets only · ownership verified before any active test</span>
       </div>
     </footer>
   );

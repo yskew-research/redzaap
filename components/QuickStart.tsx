@@ -2,7 +2,6 @@
 
 import { useRouter, usePathname } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { TARGET_EVENT } from '@/lib/events';
 
 export default function QuickStart() {
@@ -22,7 +21,7 @@ export default function QuickStart() {
 
   return (
     <form className="quick-start" onSubmit={onSubmit}>
-      <label className="visually-hidden" htmlFor="quick-target">Target to test</label>
+      <label className="quick-prompt" htmlFor="quick-target">target&gt;</label>
       <input
         id="quick-target"
         type="text"
@@ -32,8 +31,8 @@ export default function QuickStart() {
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
-      <button className="btn btn-primary btn-lg" type="submit">
-        Start discovery <ArrowRight className="arrow" aria-hidden="true" />
+      <button className="btn btn-dark btn-lg" type="submit">
+        Start discovery →
       </button>
     </form>
   );

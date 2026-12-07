@@ -92,7 +92,7 @@ export default function SwarmCanvas({ mode, target }: { mode: SwarmMode; target:
     if (!ctx) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, cx = 0, cy = 0, R = 0, dpr = 1;
+    let w = 0, h = 0, cx = 0, cy = 0, R = 0, dpr = 1, compact = false;
     let agents: Agent[] = [];
     let slots: { x: number; y: number; c: number[] }[] = [];
     const nodes: Node[] = NODE_DEFS.map(([label, a, r, vuln, sev]) => ({ label, a: (a * Math.PI) / 180, r, x: 0, y: 0, vuln, sev, reveal: 0, heat: 0 }));
@@ -113,7 +113,8 @@ export default function SwarmCanvas({ mode, target }: { mode: SwarmMode; target:
       canvas!.height = Math.round(h * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx = w / 2; cy = h / 2;
-      R = Math.min(w * 0.46, h * 0.42);
+      compact = w < 560;
+      R = compact ? Math.min(w * 0.4, h * 0.36) : Math.max(60, Math.min((w - 220) / 2.16, h * 0.42));
       for (const n of nodes) {
         n.x = cx + Math.cos(n.a) * n.r * R * 1.08;
         n.y = cy + Math.sin(n.a) * n.r * R * 0.86;
@@ -309,7 +310,7 @@ export default function SwarmCanvas({ mode, target }: { mode: SwarmMode; target:
       ctx!.globalCompositeOperation = 'source-over';
 
       // nodes + labels
-      ctx!.font = `500 10.5px ${mono}`;
+      ctx!.font = `500 ${compact ? 9.5 : 10.5}px ${mono}`;
       ctx!.textBaseline = 'middle';
       for (const n of nodes) {
         if (n.reveal < 0.04) continue;
@@ -333,6 +334,7 @@ export default function SwarmCanvas({ mode, target }: { mode: SwarmMode; target:
         let label = n.label;
         if (n.vuln && (m === 'verify') && decided) label += n.vuln === 1 ? `  ✓ ${n.sev}` : '  ✕ discarded';
         else if (n.vuln && (m === 'exploit' || m === 'chain')) label += '  !';
+        if (compact && !n.vuln) continue;
         ctx!.fillText(label, lx, n.y);
         if (n.vuln === 2 && decided) {
           const tw = ctx!.measureText(n.label).width;
@@ -344,9 +346,9 @@ export default function SwarmCanvas({ mode, target }: { mode: SwarmMode; target:
       // core
       if (m !== 'report') {
         const label = targetRef.current;
-        ctx!.font = `600 12px ${mono}`;
+        ctx!.font = `600 ${compact ? 10.5 : 12}px ${mono}`;
         const tw = ctx!.measureText(label).width;
-        const bw = Math.max(120, tw + 36), bh = 44;
+        const bw = Math.max(compact ? 100 : 120, tw + (compact ? 22 : 36)), bh = compact ? 38 : 44;
         const hot = m === 'chain' ? 1 : 0;
         ctx!.fillStyle = 'rgba(10,10,9,0.92)';
         ctx!.fillRect(cx - bw / 2, cy - bh / 2, bw, bh);
