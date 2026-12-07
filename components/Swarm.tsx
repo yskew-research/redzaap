@@ -1,37 +1,42 @@
+import { RoleIcon, RoleGlyph, type RoleKey } from './SwarmIcons';
+import SwarmFeed from './SwarmFeed';
+
 /**
- * The agent swarm: many specialised agents working one asset in parallel.
- * Pure SVG + CSS (no client JS). Motion is a slow dash along the links and
- * is switched off by prefers-reduced-motion in globals.css.
+ * The agent swarm: specialised agents orbiting one asset and working it in
+ * parallel. Pure SVG + CSS animation; prefers-reduced-motion stops it.
  */
 
-const ROLES = [
-  { key: 'recon', name: 'Recon agents', text: 'Map every host, endpoint, parameter and login flow on the asset.', angle: -135 },
-  { key: 'exploit', name: 'Exploit agents', text: 'Probe authentication, access control, injection and logic, all at once.', angle: -45 },
-  { key: 'chain', name: 'Chain agents', text: 'Combine small weaknesses into the attack paths a real adversary would use.', angle: 135 },
-  { key: 'verify', name: 'Verifier agents', text: 'Rebuild every finding from scratch. If they can’t reproduce it, it doesn’t count.', angle: 45 },
-] as const;
+const ROLES: { key: RoleKey; name: string; text: string }[] = [
+  { key: 'recon', name: 'Recon agents', text: 'Map every host, endpoint, parameter and login flow on the asset.' },
+  { key: 'exploit', name: 'Exploit agents', text: 'Probe authentication, access control, injection and logic, all at once.' },
+  { key: 'chain', name: 'Chain agents', text: 'Combine small weaknesses into the attack paths a real adversary would use.' },
+  { key: 'verify', name: 'Verifier agents', text: 'Rebuild every finding from scratch. If they can’t reproduce it, it doesn’t count.' },
+];
 
-const CX = 260;
-const CY = 210;
+// Orbits, outermost first: role, radius, number of agents, spin seconds, direction, phase.
+const ORBITS: { role: RoleKey; r: number; n: number; dur: number; dir: 1 | -1; phase: number }[] = [
+  { role: 'recon', r: 206, n: 9, dur: 110, dir: 1, phase: 8 },
+  { role: 'exploit', r: 164, n: 7, dur: 85, dir: -1, phase: 20 },
+  { role: 'chain', r: 122, n: 5, dur: 70, dir: 1, phase: 40 },
+  { role: 'verify', r: 82, n: 3, dur: 55, dir: -1, phase: 75 },
+];
 
-function cluster(angleDeg: number) {
-  const a = (angleDeg * Math.PI) / 180;
-  const hubX = CX + Math.cos(a) * 150;
-  const hubY = CY + Math.sin(a) * 130;
-  const nodes = Array.from({ length: 9 }, (_, i) => {
-    const t = (i / 9) * Math.PI * 2 + angleDeg;
-    const r = 20 + (i % 3) * 13;
-    return { x: hubX + Math.cos(t) * r, y: hubY + Math.sin(t) * r * 0.8, r: i % 4 === 0 ? 5 : 3.5 };
+const W = 560;
+const H = 480;
+const CX = W / 2;
+const CY = H / 2;
+
+function agents(r: number, n: number, phase: number) {
+  return Array.from({ length: n }, (_, i) => {
+    const a = ((phase + (360 / n) * i) * Math.PI) / 180;
+    return { x: CX + Math.cos(a) * r, y: CY + Math.sin(a) * r, i };
   });
-  return { hubX, hubY, nodes };
 }
 
 export default function Swarm() {
-  const clusters = ROLES.map((r) => ({ ...r, ...cluster(r.angle) }));
-
   return (
-    <section className="section split swarm" aria-labelledby="swarm-title">
-      <div className="stack-l">
+    <section className="section swarm" aria-labelledby="swarm-title">
+      <div className="swarm-head">
         <h2 id="swarm-title" className="h2">
           An army of agents. <span className="red">On every asset.</span>
         </h2>
@@ -40,55 +45,115 @@ export default function Swarm() {
           against your asset at the same time. They map, probe, chain and re-check in parallel, covering far more ground
           than a human team can in the same time.
         </p>
+      </div>
+
+      <div className="swarm-body">
         <ul className="swarm-roles plain-list">
           {ROLES.map((r) => (
             <li key={r.key}>
-              <span className={`swarm-dot swarm-dot-${r.key}`} aria-hidden="true" />
+              <span className={`swarm-tile swarm-tile-${r.key}`}>
+                <RoleIcon role={r.key} />
+              </span>
               <div>
                 <strong>{r.name}</strong>
                 <p>{r.text}</p>
               </div>
             </li>
           ))}
+          <li className="swarm-roles-foot">
+            <span className="swarm-tile swarm-tile-human">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.6" />
+                <path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6" />
+              </svg>
+            </span>
+            <div>
+              <strong>Security engineers</strong>
+              <p>Direct the swarm, test the business logic and sign off what it proves.</p>
+            </div>
+          </li>
         </ul>
-        <p className="muted">Our security engineers direct the swarm, test the business logic and sign off what it proves.</p>
-      </div>
 
-      <div className="card-ink swarm-figure">
-        <svg viewBox="0 0 520 420" role="img" aria-label="Four groups of AI agents surrounding one asset and testing it in parallel">
-          {clusters.map((c) =>
-            c.nodes.map((n, i) => (
-              <line
-                key={`${c.key}-l${i}`}
-                className={`swarm-link${i % 3 === 0 ? ' is-live' : ''}`}
-                x1={n.x}
-                y1={n.y}
-                x2={CX}
-                y2={CY}
-              />
-            )),
-          )}
-          {clusters.map((c) =>
-            c.nodes.map((n, i) => (
-              <circle key={`${c.key}-n${i}`} className={`swarm-node swarm-node-${c.key}`} cx={n.x} cy={n.y} r={n.r} />
-            )),
-          )}
-          <rect x={CX - 70} y={CY - 30} width="140" height="60" rx="14" className="swarm-asset" />
-          <text x={CX} y={CY - 4} textAnchor="middle" className="swarm-asset-label">Your asset</text>
-          <text x={CX} y={CY + 16} textAnchor="middle" className="swarm-asset-sub">app.yourcompany.com</text>
-          {clusters.map((c) => (
-            <text
-              key={`${c.key}-t`}
-              x={c.hubX}
-              y={c.hubY + (c.angle < 0 ? -58 : 70)}
-              textAnchor="middle"
-              className="swarm-cluster-label"
-            >
-              {c.name.replace(' agents', '')}
-            </text>
-          ))}
-        </svg>
-        <p className="swarm-caption">One asset, many agents, all at once.</p>
+        <div className="swarm-stage">
+          <svg className="swarm-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="AI agents in four groups orbit a single asset and test it in parallel; findings are verified before they count">
+            <defs>
+              <radialGradient id="sw-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#D62C1C" stopOpacity="0.35" />
+                <stop offset="60%" stopColor="#D62C1C" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#D62C1C" stopOpacity="0" />
+              </radialGradient>
+              <pattern id="sw-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M28 0H0V28" fill="none" stroke="#24201C" strokeWidth="1" />
+              </pattern>
+            </defs>
+
+            <rect width={W} height={H} fill="url(#sw-grid)" />
+            <circle cx={CX} cy={CY} r="200" fill="url(#sw-glow)" />
+
+            {ORBITS.map((o) => (
+              <ellipse key={`ring-${o.role}`} className={`sw-ring sw-ring-${o.role}`} cx={CX} cy={CY} rx={o.r} ry={o.r} />
+            ))}
+
+            {ORBITS.map((o) => (
+              <g
+                key={`orbit-${o.role}`}
+                className="sw-orbit"
+                style={{ animationDuration: `${o.dur}s`, animationDirection: o.dir === 1 ? 'normal' : 'reverse' }}
+              >
+                {agents(o.r, o.n, o.phase).map((a) => (
+                  <line
+                    key={`beam-${o.role}-${a.i}`}
+                    className={`sw-beam sw-beam-${o.role}${a.i % 2 === 0 ? ' is-active' : ''}`}
+                    x1={a.x}
+                    y1={a.y}
+                    x2={CX}
+                    y2={CY}
+                    style={{ animationDelay: `${(a.i * 0.37).toFixed(2)}s` }}
+                  />
+                ))}
+                {agents(o.r, o.n, o.phase).map((a) => (
+                  <g key={`agent-${o.role}-${a.i}`} transform={`translate(${a.x} ${a.y})`}>
+                    <g
+                      className="sw-counter"
+                      style={{ animationDuration: `${o.dur}s`, animationDirection: o.dir === 1 ? 'reverse' : 'normal' }}
+                    >
+                      <circle className={`sw-agent sw-agent-${o.role}`} r="15" />
+                      <g className={`sw-icon sw-icon-${o.role}`}>
+                        <RoleGlyph role={o.role} size={17} />
+                      </g>
+                    </g>
+                  </g>
+                ))}
+              </g>
+            ))}
+
+            {/* the asset */}
+            <circle className="sw-pulse" cx={CX} cy={CY} r="58" />
+            <circle className="sw-pulse sw-pulse-2" cx={CX} cy={CY} r="58" />
+            <g transform={`translate(${CX} ${CY})`}>
+              <rect className="sw-asset" x="-78" y="-40" width="156" height="80" rx="16" />
+              <g transform="translate(-48 0)" className="sw-asset-icon">
+                <RoleGlyph role="asset" size={30} strokeWidth={1.8} />
+              </g>
+              <text className="sw-asset-label" x="-26" y="-3">Your asset</text>
+              <text className="sw-asset-sub" x="-26" y="15">app.example.com</text>
+
+              <circle className="sw-hit" cx="70" cy="-30" r="5" />
+              <circle className="sw-hit sw-hit-2" cx="-74" cy="26" r="5" />
+              <circle className="sw-hit sw-hit-3" cx="40" cy="38" r="5" />
+            </g>
+
+            {/* verified finding badge */}
+            <g className="sw-badge" transform={`translate(${CX + 64} ${CY - 92})`}>
+              <rect x="0" y="0" width="150" height="34" rx="17" />
+              <g transform="translate(19 17)" className="sw-badge-icon">
+                <RoleGlyph role="verify" size={18} />
+              </g>
+              <text x="36" y="22">RZ-0142 verified</text>
+            </g>
+          </svg>
+          <SwarmFeed />
+        </div>
       </div>
     </section>
   );
