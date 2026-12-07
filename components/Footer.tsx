@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import BrandMark from './BrandMark';
 import { site } from '@/lib/config';
 
 export default function Footer() {
@@ -7,7 +8,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-brand">
           <Link className="brand" href="/">
-            <span className="brand-mark" aria-hidden="true" />
+            <BrandMark />
             redzaap
           </Link>
           <p>AI-powered penetration testing and attack surface discovery, delivered as a service.</p>

@@ -85,9 +85,9 @@ button { cursor: pointer; }
 /* Header */
 .site-header { position: relative; z-index: 20; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 24px; letter-spacing: -0.03em; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 24px; letter-spacing: -0.03em; }
 .brand:hover { color: var(--ink); }
-.brand-mark { width: 14px; height: 14px; background: var(--red); transform: rotate(45deg); flex-shrink: 0; }
+.brand-mark { flex-shrink: 0; color: var(--ink); }
 .nav { display: flex; align-items: center; gap: 26px; }
 .nav a { color: var(--ink-3); font-size: 16px; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
