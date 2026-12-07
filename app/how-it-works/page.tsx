@@ -29,7 +29,8 @@ const PHASES: { title: string; points: string[] }[] = [
   {
     title: 'Exploitation',
     points: [
-      'Agents probe authentication, access control, injection and logic',
+      'A swarm of specialised agents works the asset in parallel',
+      'Recon, exploit and chain agents probe authentication, access control, injection and logic',
       'Weaknesses are chained the way a real attacker would',
       'Non-destructive by default, rate-limited, inside your windows',
       'Engineers explore the business logic agents can’t reason about alone',
@@ -38,7 +39,8 @@ const PHASES: { title: string; points: string[] }[] = [
   {
     title: 'Verification and report',
     points: [
-      'Every finding reproduced and signed off by an engineer',
+      'Every finding comes with proof: the exact request, response and attack path',
+      'A separate verifier agent reproduces it from scratch, then an engineer signs it off',
       'Request, response, attack path and fix for each one',
       'Executive summary for leadership and auditors',
       'Delivered on the agreed date',
@@ -65,8 +67,8 @@ export default function HowItWorksPage() {
             You send one target. <span className="red">We run the whole pentest.</span>
           </h1>
           <p className="lede">
-            RedZaap is a service, not a tool to learn. Our AI agents bring breadth and speed; our security engineers
-            bring judgment, test business logic and sign off every finding.
+            RedZaap is a service, not a tool to learn. A swarm of AI agents brings breadth and speed no human team can
+            match; our security engineers bring judgment, test business logic and sign off every finding.
           </p>
           <p><Link className="btn btn-primary" href="/#start">Submit a target</Link></p>
         </section>
@@ -92,9 +94,9 @@ export default function HowItWorksPage() {
           </h2>
           <div className="grid grid-2">
             <div className="card stack">
-              <span className="kicker">AI agents</span>
-              <h3 className="h3">Breadth and speed</h3>
-              <p className="muted">Map your entire surface, test hundreds of attack classes, chain weaknesses and re-run exploits on demand. They never get tired and never skip an endpoint.</p>
+              <span className="kicker">The agent swarm</span>
+              <h3 className="h3">Scale no human team can match</h3>
+              <p className="muted">Many specialised agents work your asset at once: mapping it, probing every endpoint, chaining weaknesses and re-running exploits on demand. Verifier agents then try to reproduce each finding independently.</p>
             </div>
             <div className="card-ink stack">
               <span className="kicker">Security engineers</span>

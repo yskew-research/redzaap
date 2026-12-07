@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import TargetWizard from '@/components/TargetWizard';
 import FindingTabs from '@/components/FindingTabs';
+import Swarm from '@/components/Swarm';
 import { Faq, Closing } from '@/components/Sections';
 
 export default function HomePage() {
@@ -14,12 +15,13 @@ export default function HomePage() {
               A real pentest, <span className="red">without the six-week wait.</span>
             </h1>
             <p className="lede">
-              Three steps and you’re in. Our AI agents and security engineers run your end-to-end penetration test and
-              attack surface discovery. The reports come to your inbox.
+              Three steps and you’re in. A swarm of AI agents tests your asset in parallel, our security engineers
+              verify every finding, and the reports come to your inbox.
             </p>
             <div className="chips">
+              <span className="chip">Agent swarm testing</span>
+              <span className="chip">Every finding proven</span>
               <span className="chip">Discovery report in minutes</span>
-              <span className="chip">Engineer-verified findings</span>
               <span className="chip">Retest included</span>
             </div>
           </div>
@@ -57,7 +59,7 @@ export default function HomePage() {
             <li className="card step-card">
               <span className="when">After scoping</span>
               <h3>Full pentest report</h3>
-              <p>Agents attack end to end; engineers verify and test business logic.</p>
+              <p>The agent swarm attacks end to end; every finding is proven and verified.</p>
               <span className="who">Agents and engineers</span>
             </li>
             <li className="card-ink step-card">
@@ -68,6 +70,8 @@ export default function HomePage() {
             </li>
           </ol>
         </section>
+
+        <Swarm />
 
         <section className="section" aria-labelledby="inbox-title">
           <h2 id="inbox-title" className="h2 mb-32">
@@ -108,9 +112,14 @@ export default function HomePage() {
               No maybes. <span className="red">Just proof.</span>
             </h2>
             <p className="lede">
-              Scanners hand you thousands of possible issues. Every RedZaap finding has been exploited safely, reproduced
-              and signed off by an engineer. Click through an example.
+              Scanners hand you long lists of possible issues. Every RedZaap finding comes with proof and has been
+              verified before you ever see it. If it can’t be reproduced, it doesn’t reach your report.
             </p>
+            <ol className="proof-steps plain-list" aria-label="How every finding is verified">
+              <li><span className="proof-num">1</span><div><strong>Exploited</strong><p>An agent proves the issue safely, capturing the exact request and response.</p></div></li>
+              <li><span className="proof-num">2</span><div><strong>Reproduced</strong><p>A separate verifier agent rebuilds it from scratch, without the first agent’s notes.</p></div></li>
+              <li><span className="proof-num">3</span><div><strong>Signed off</strong><p>A security engineer reviews the evidence and signs the finding.</p></div></li>
+            </ol>
           </div>
           <FindingTabs />
         </section>
@@ -131,7 +140,9 @@ export default function HomePage() {
               <tbody>
                 <tr><th scope="row">Getting started</th><td>Calls, NDAs and a booking weeks out</td><td>Submit a target today</td></tr>
                 <tr><th scope="row">First results</th><td>At the end of the engagement</td><td>Attack surface report in minutes</td></tr>
-                <tr><th scope="row">Findings</th><td>Limited by the tester’s hours</td><td>Exhaustive AI testing, engineer-verified</td></tr>
+                <tr><th scope="row">Scale</th><td>One or two testers, one path at a time</td><td>A swarm of agents testing in parallel</td></tr>
+                <tr><th scope="row">Coverage</th><td>Limited by the tester’s hours</td><td>Every host, endpoint and parameter in scope</td></tr>
+                <tr><th scope="row">Proof</th><td>Varies by tester</td><td>Every finding exploited, reproduced and signed off</td></tr>
                 <tr><th scope="row">Retest</th><td>Often a separate engagement</td><td>Included</td></tr>
               </tbody>
             </table>

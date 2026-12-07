@@ -331,6 +331,39 @@ button { cursor: pointer; }
 .admin-table tbody td:nth-child(2), .admin-table tbody td:last-child { background: transparent; font-weight: 400; color: var(--ink); }
 .prose a { color: var(--red); }
 
+/* Agent swarm */
+.swarm { align-items: center; }
+.swarm-roles { display: flex; flex-direction: column; gap: 14px; }
+.swarm-roles li { display: flex; gap: 14px; align-items: flex-start; }
+.swarm-roles strong { font-size: 18px; }
+.swarm-roles p { color: var(--ink-2); font-size: 16px; }
+.swarm-dot { width: 14px; height: 14px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; border: 2px solid var(--ink); }
+.swarm-dot-recon { background: #F4F1EA; }
+.swarm-dot-exploit { background: var(--red); }
+.swarm-dot-chain { background: #FF9A8C; }
+.swarm-dot-verify { background: var(--ink); }
+.swarm-figure { padding: 20px; border-radius: var(--radius-l); box-shadow: var(--shadow-red); }
+.swarm-figure svg { width: 100%; height: auto; }
+.swarm-link { stroke: #4A453D; stroke-width: 1; }
+.swarm-link.is-live { stroke: var(--red); stroke-dasharray: 4 6; animation: swarm-flow 1.6s linear infinite; }
+@keyframes swarm-flow { to { stroke-dashoffset: -20; } }
+.swarm-node-recon { fill: #F4F1EA; }
+.swarm-node-exploit { fill: var(--red); }
+.swarm-node-chain { fill: #FF9A8C; }
+.swarm-node-verify { fill: #161412; stroke: #F4F1EA; stroke-width: 1.5; }
+.swarm-asset { fill: #F4F1EA; stroke: var(--red); stroke-width: 3; }
+.swarm-asset-label { font-family: var(--font); font-weight: 800; font-size: 17px; fill: var(--ink); }
+.swarm-asset-sub { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.swarm-cluster-label { font-family: var(--mono); font-size: 13px; fill: #C9C3B8; }
+.swarm-caption { margin-top: 8px; text-align: center; font-size: 14px; color: #C9C3B8; }
+
+/* Proof pipeline */
+.proof-steps { display: flex; flex-direction: column; gap: 12px; }
+.proof-steps li { display: flex; gap: 14px; align-items: flex-start; }
+.proof-steps strong { font-size: 18px; }
+.proof-steps p { color: var(--ink-2); font-size: 16px; }
+.proof-num { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
+
 /* Responsive */
 @media (max-width: 900px) {
   :root { --gutter: 20px; --section: 80px; }

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: '%s — RedZaap',
   },
   description:
-    'Send us a target. RedZaap maps your attack surface in minutes, then AI agents and security engineers run a full, proven penetration test.',
+    'Send us a target. A swarm of AI agents tests it in parallel, every finding is proven and verified, and the reports come to your inbox.',
   openGraph: { type: 'website', siteName: 'RedZaap' },
 };
 
